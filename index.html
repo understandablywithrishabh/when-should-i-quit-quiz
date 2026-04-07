@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Should I Quit My Job? — Understandably with Rishabh</title>
+  <meta name="description" content="A free 12-question quiz based on Theory X/Y and Maslow's Hierarchy. Get a practical, honest answer — not just quit or stay, but exactly what to do next." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f5f3;
+      color: #1a1a1a;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+      line-height: 1.6;
+    }
+
+    .page-wrap { max-width: 660px; margin: 0 auto; }
+
+    /* Header */
+    .header { text-align: center; margin-bottom: 2rem; }
+    .channel-tag {
+      display: inline-block; font-size: 11px; letter-spacing: 0.1em;
+      text-transform: uppercase; color: #e63946; font-weight: 600;
+      background: #fff0f0; padding: 4px 12px; border-radius: 99px; margin-bottom: 1rem;
+    }
+    .header h1 { font-size: 26px; font-weight: 700; color: #111; margin-bottom: 0.5rem; line-height: 1.3; }
+    .header p { font-size: 15px; color: #666; max-width: 480px; margin: 0 auto 1.5rem; }
+
+    /* Intro framework card */
+    .framework-card {
+      background: #fff; border: 1px solid #e8e8e6; border-radius: 14px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;
+    }
+    .framework-card h3 { font-size: 13px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .frameworks-row { display: flex; gap: 12px; }
+    .fw-box {
+      flex: 1; border-radius: 10px; padding: 12px 14px;
+    }
+    .fw-box.blue { background: #eff6ff; border: 1px solid #bfdbfe; }
+    .fw-box.amber { background: #fffbeb; border: 1px solid #fde68a; }
+    .fw-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .fw-box.blue .fw-title { color: #1d4ed8; }
+    .fw-box.amber .fw-title { color: #92400e; }
+    .fw-desc { font-size: 12px; line-height: 1.5; }
+    .fw-box.blue .fw-desc { color: #3b82f6; }
+    .fw-box.amber .fw-desc { color: #b45309; }
+
+    /* Maslow mid-quiz visual */
+    .maslow-card {
+      background: #fff; border: 1px solid #e8e8e6; border-radius: 14px;
+      padding: 1.25rem 1.5rem; margin-bottom: 1rem;
+    }
+    .maslow-card h3 { font-size: 13px; font-weight: 600; color: #888; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1rem; }
+    .pyramid { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .py-row {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 6px; font-size: 12px; font-weight: 500; color: #fff; height: 32px;
+      transition: opacity 0.3s;
+    }
+    .py-row.active { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2563eb; }
+
+    /* Progress */
+    .progress-wrap { margin-bottom: 1.75rem; }
+    .progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: #999; margin-bottom: 6px; }
+    .progress-track { background: #e0e0e0; border-radius: 99px; height: 4px; }
+    .progress-fill { background: #2563eb; height: 4px; border-radius: 99px; transition: width 0.35s ease; }
+
+    /* Question card */
+    .q-card {
+      background: #fff; border: 1px solid #e8e8e6; border-radius: 14px;
+      padding: 1.75rem; margin-bottom: 1.5rem;
+    }
+    .q-section { font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase; color: #aaa; margin-bottom: 8px; }
+    .q-text { font-size: 16px; font-weight: 500; color: #111; margin-bottom: 1.25rem; line-height: 1.5; }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      background: #fafaf9; border: 1px solid #e8e8e6; border-radius: 10px;
+      padding: 12px 16px; text-align: left; font-size: 14px; color: #333;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s; line-height: 1.4;
+      font-family: inherit;
+    }
+    .opt-btn:hover { border-color: #bbb; background: #f4f4f2; }
+    .opt-btn.selected { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; font-weight: 500; }
+
+    /* Nav */
+    .nav-row { display: flex; justify-content: space-between; align-items: center; }
+    .btn {
+      border: 1px solid #ddd; border-radius: 8px; padding: 9px 20px;
+      font-size: 14px; background: transparent; color: #333; cursor: pointer;
+      transition: background 0.15s; font-family: inherit;
+    }
+    .btn:hover { background: #f0f0ee; }
+    .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 500; }
+    .btn-primary:hover { background: #1d4ed8; border-color: #1d4ed8; }
+
+    /* Result */
+    .result-card {
+      background: #fff; border: 1px solid #e8e8e6; border-radius: 14px; padding: 2rem;
+    }
+    .result-icon {
+      width: 56px; height: 56px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 1rem;
+    }
+    .result-badge {
+      display: inline-block; font-size: 12px; font-weight: 600;
+      padding: 5px 14px; border-radius: 99px; margin-bottom: 0.75rem;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .result-title { font-size: 22px; font-weight: 700; color: #111; margin-bottom: 0.75rem; line-height: 1.3; }
+    .result-body { font-size: 15px; color: #555; line-height: 1.75; }
+
+    /* Action steps */
+    .action-steps { margin-top: 1.5rem; }
+    .action-steps h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: #aaa; margin-bottom: 0.75rem; }
+    .step {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 10px 0; border-bottom: 1px solid #f0f0ee;
+    }
+    .step:last-child { border-bottom: none; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .step-text { font-size: 14px; color: #444; line-height: 1.5; }
+
+    /* Breakdown */
+    .breakdown { margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid #ebebeb; }
+    .breakdown-label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: #aaa; margin-bottom: 1rem; }
+    .meter-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .meter-name { width: 120px; font-size: 13px; color: #666; flex-shrink: 0; }
+    .meter-track { flex: 1; background: #f0f0ee; height: 6px; border-radius: 99px; }
+    .meter-fill { height: 6px; border-radius: 99px; transition: width 0.8s ease; }
+    .meter-val { font-size: 12px; color: #aaa; width: 32px; text-align: right; flex-shrink: 0; }
+
+    /* Footer */
+    .footer { text-align: center; margin-top: 2.5rem; font-size: 13px; color: #bbb; }
+    .footer a { color: #888; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 480px) {
+      .header h1 { font-size: 22px; }
+      .q-card, .result-card { padding: 1.25rem; }
+      .frameworks-row { flex-direction: column; }
+      .meter-name { width: 95px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="header">
+    <div class="channel-tag">Understandably with Rishabh</div>
+    <h1>Should I quit my job?</h1>
+    <p>12 questions. Rooted in two management frameworks. A specific, actionable answer — not just "quit" or "stay."</p>
+  </div>
+
+  <!-- Framework intro visual -->
+  <div class="framework-card">
+    <h3>The two frameworks powering this quiz</h3>
+    <div class="frameworks-row">
+      <div class="fw-box blue">
+        <div class="fw-title">Theory X / Theory Y</div>
+        <div class="fw-desc">Douglas McGregor, MIT (1950) — How your management views and treats you as an employee.</div>
+      </div>
+      <div class="fw-box amber">
+        <div class="fw-title">Maslow's Hierarchy</div>
+        <div class="fw-desc">Abraham Maslow (1943) — Are your core human needs being met by your current job?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz view -->
+  <div id="quiz-view">
+
+    <!-- Maslow pyramid — shown mid-quiz -->
+    <div class="maslow-card" id="maslow-visual" style="display:none;">
+      <h3>Where are you on Maslow's pyramid?</h3>
+      <div class="pyramid">
+        <div class="py-row" id="py5" style="width:55%; background:#7c3aed;">Self-actualisation</div>
+        <div class="py-row" id="py4" style="width:68%; background:#2563eb;">Esteem & recognition</div>
+        <div class="py-row" id="py3" style="width:79%; background:#059669;">Belonging</div>
+        <div class="py-row" id="py2" style="width:90%; background:#d97706;">Safety & stability</div>
+        <div class="py-row" id="py1" style="width:100%; background:#dc2626;">Physiological needs</div>
+      </div>
+      <p style="font-size:12px;color:#aaa;text-align:center;margin-top:10px;">The next questions evaluate each level from the bottom up.</p>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="section-label">Management style</span>
+        <span id="q-counter">1 of 12</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+    </div>
+
+    <div id="q-container"></div>
+
+    <div class="nav-row">
+      <button class="btn" id="prev-btn" onclick="nav(-1)" disabled>← Back</button>
+      <button class="btn btn-primary" id="next-btn" onclick="nav(1)" disabled>Next →</button>
+    </div>
+  </div>
+
+  <!-- Result view -->
+  <div id="result-view" style="display:none;">
+    <div class="result-card">
+      <div class="result-icon" id="result-icon"></div>
+      <div class="result-badge" id="result-badge"></div>
+      <div class="result-title" id="result-title"></div>
+      <div class="result-body" id="result-body"></div>
+
+      <div class="action-steps">
+        <h4>Your next 3 moves</h4>
+        <div id="steps-container"></div>
+      </div>
+
+      <div class="breakdown">
+        <div class="breakdown-label">Score breakdown</div>
+        <div class="meter-row">
+          <span class="meter-name">Management style</span>
+          <div class="meter-track"><div class="meter-fill" id="m-mgmt" style="background:#2563eb; width:0%"></div></div>
+          <span class="meter-val" id="v-mgmt"></span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-name">Financial safety</span>
+          <div class="meter-track"><div class="meter-fill" id="m-safety" style="background:#059669; width:0%"></div></div>
+          <span class="meter-val" id="v-safety"></span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-name">Belonging</span>
+          <div class="meter-track"><div class="meter-fill" id="m-belong" style="background:#db2777; width:0%"></div></div>
+          <span class="meter-val" id="v-belong"></span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-name">Recognition</span>
+          <div class="meter-track"><div class="meter-fill" id="m-recog" style="background:#d97706; width:0%"></div></div>
+          <span class="meter-val" id="v-recog"></span>
+        </div>
+        <div class="meter-row">
+          <span class="meter-name">Growth</span>
+          <div class="meter-track"><div class="meter-fill" id="m-growth" style="background:#7c3aed; width:0%"></div></div>
+          <span class="meter-val" id="v-growth"></span>
+        </div>
+      </div>
+
+      <div style="margin-top:1.75rem;">
+        <button class="btn" onclick="restart()">↺ Retake quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Based on concepts from <em>"Be Practical"</em> &nbsp;·&nbsp;
+    <a href="https://www.youtube.com/@UnderstandablyWithRishabh" target="_blank">Watch on YouTube →</a>
+  </div>
+
+</div>
+
+<script>
+  var SECTION_LABELS = {
+    mgmt: "Management style",
+    safety: "Financial safety",
+    belonging: "Belonging",
+    recognition: "Recognition",
+    growth: "Growth & purpose"
+  };
+
+  var questions = [
+    { cat: "mgmt", text: "Your manager assigns you a task and then...", opts: [
+      { txt: "Tells you the goal and trusts you to figure out how", score: 0 },
+      { txt: "Gives guidance but checks in occasionally", score: 1 },
+      { txt: "Micromanages every step and second-guesses your calls", score: 2 },
+      { txt: "Doesn't assign tasks — you're just invisible", score: 2 }
+    ]},
+    { cat: "mgmt", text: "How does your company view employees who speak up with new ideas?", opts: [
+      { txt: "Encouraged — people are rewarded for initiative", score: 0 },
+      { txt: "Tolerated, but rarely acted upon", score: 1 },
+      { txt: "Ignored or quietly punished", score: 2 },
+      { txt: "There's no real channel to speak up", score: 2 }
+    ]},
+    { cat: "mgmt", text: "When you make a mistake, your organization's typical reaction is:", opts: [
+      { txt: "Root cause analysis — fix the system, not blame the person", score: 0 },
+      { txt: "A conversation, but primarily about accountability", score: 1 },
+      { txt: "Direct blame, sometimes publicly", score: 2 },
+      { txt: "It goes on record and is brought up in appraisals", score: 2 }
+    ]},
+    { cat: "safety", text: "If you left your job tomorrow with no offer in hand, how long could you sustain your current lifestyle?", opts: [
+      { txt: "12+ months — I have solid savings", score: 0 },
+      { txt: "6–12 months", score: 0 },
+      { txt: "3–6 months", score: 1 },
+      { txt: "Less than 3 months", score: 2 }
+    ]},
+    { cat: "safety", text: "Do you have concrete alternatives lined up (offers, clients, a business plan with revenue)?", opts: [
+      { txt: "Yes — I have real options ready to act on", score: 0 },
+      { txt: "Partially — some conversations, but nothing confirmed", score: 1 },
+      { txt: "No, but I'm confident I'd find something quickly", score: 1 },
+      { txt: "No, and I'm not sure what I'd do next", score: 2 }
+    ]},
+    { cat: "belonging", text: "How do you feel on Sunday nights thinking about work the next day?", opts: [
+      { txt: "Mostly neutral or even looking forward to it", score: 0 },
+      { txt: "Mild dread — nothing specific, just a heaviness", score: 1 },
+      { txt: "Strong anxiety or low-grade misery", score: 2 },
+      { txt: "I actively dread it — it affects my sleep", score: 2 }
+    ]},
+    { cat: "belonging", text: "Your relationship with your immediate colleagues is:", opts: [
+      { txt: "Genuine — people I'd call even outside of work", score: 0 },
+      { txt: "Cordial and respectful, but transactional", score: 1 },
+      { txt: "Mostly distant — I don't feel connected to anyone", score: 1 },
+      { txt: "Actively toxic or political", score: 2 }
+    ]},
+    { cat: "recognition", text: "When you deliver strong results, what typically happens?", opts: [
+      { txt: "Visible recognition — in reviews, team meetings, or promotions", score: 0 },
+      { txt: "A quiet thank you from my manager", score: 1 },
+      { txt: "Nothing — it's expected and unremarked", score: 2 },
+      { txt: "Someone else takes credit", score: 2 }
+    ]},
+    { cat: "recognition", text: "How does your current role use your actual strengths?", opts: [
+      { txt: "Heavily — my best skills are central to my work", score: 0 },
+      { txt: "Partially — some of it, but a lot is just admin", score: 1 },
+      { txt: "Very little — I feel like I'm in the wrong role", score: 2 },
+      { txt: "I've stopped thinking about it", score: 2 }
+    ]},
+    { cat: "growth", text: "Where do you see yourself in this organization two years from now?", opts: [
+      { txt: "Clearly moving forward — there's a path and momentum", score: 0 },
+      { txt: "Probably the same place — stable but flat", score: 1 },
+      { txt: "I genuinely can't see a path upward here", score: 2 },
+      { txt: "I try not to think that far ahead in this place", score: 2 }
+    ]},
+    { cat: "growth", text: "In the last 12 months, how much have you grown professionally?", opts: [
+      { txt: "Significantly — new skills, new responsibilities, real stretch", score: 0 },
+      { txt: "Moderately — some growth but mostly routine", score: 1 },
+      { txt: "Minimal — I'm doing the same thing I was a year ago", score: 2 },
+      { txt: "I feel I've regressed or gone stale", score: 2 }
+    ]},
+    { cat: "growth", text: "Be honest — when you think about the work itself, you feel:", opts: [
+      { txt: "Genuinely interested and often engaged", score: 0 },
+      { txt: "It's okay — some good days, some boring ones", score: 1 },
+      { txt: "Mostly checked out — going through the motions", score: 2 },
+      { txt: "I've completely lost interest in what I'm doing", score: 2 }
+    ]}
+  ];
+
+  var current = 0;
+  var answers = new Array(questions.length).fill(null);
+
+  // Show Maslow pyramid when entering safety questions (Q4)
+  function updateMaslow() {
+    var mv = document.getElementById('maslow-visual');
+    mv.style.display = current >= 3 ? 'block' : 'none';
+    var levels = ['py1','py2','py3','py4','py5'];
+    var cats = ['safety','safety','belonging','recognition','growth'];
+    var currentCat = questions[current] ? questions[current].cat : '';
+    levels.forEach(function(id, i) {
+      var el = document.getElementById(id);
+      if (cats[i] === currentCat) {
+        el.style.opacity = '1';
+        el.style.transform = 'scale(1.02)';
+        el.style.fontWeight = '700';
+      } else {
+        el.style.opacity = '0.45';
+        el.style.transform = 'scale(1)';
+        el.style.fontWeight = '500';
+      }
+    });
+  }
+
+  function render() {
+    var q = questions[current];
+    var pct = Math.round((current / questions.length) * 100);
+
+    document.getElementById('prog').style.width = pct + '%';
+    document.getElementById('q-counter').textContent = (current + 1) + ' of ' + questions.length;
+    document.getElementById('section-label').textContent = SECTION_LABELS[q.cat];
+
+    updateMaslow();
+
+    var html = '<div class="q-card">';
+    html += '<div class="q-section">' + SECTION_LABELS[q.cat] + '</div>';
+    html += '<div class="q-text">' + q.text + '</div>';
+    html += '<div class="options">';
+    q.opts.forEach(function(o, i) {
+      var sel = answers[current] === i ? ' selected' : '';
+      html += '<button class="opt-btn' + sel + '" onclick="selectOpt(' + i + ')">' + o.txt + '</button>';
+    });
+    html += '</div></div>';
+    document.getElementById('q-container').innerHTML = html;
+
+    document.getElementById('prev-btn').disabled = current === 0;
+    var nextBtn = document.getElementById('next-btn');
+    nextBtn.disabled = answers[current] === null;
+    nextBtn.textContent = current === questions.length - 1 ? 'See my result →' : 'Next →';
+  }
+
+  function selectOpt(i) {
+    answers[current] = i;
+    render();
+    if (current < questions.length - 1) {
+      setTimeout(function() { nav(1); }, 320);
+    }
+  }
+
+  function nav(dir) {
+    if (dir === 1 && current === questions.length - 1) { showResult(); return; }
+    current = Math.max(0, Math.min(questions.length - 1, current + dir));
+    render();
+  }
+
+  function calcCat(cat) {
+    var indices = [];
+    questions.forEach(function(q, i) { if (q.cat === cat) indices.push(i); });
+    var max = indices.length * 2;
+    var got = indices.reduce(function(s, i) {
+      return s + (answers[i] !== null ? questions[i].opts[answers[i]].score : 0);
+    }, 0);
+    return max > 0 ? Math.round((got / max) * 100) : 0;
+  }
+
+  function showResult() {
+    var cats = {
+      mgmt: calcCat('mgmt'),
+      safety: calcCat('safety'),
+      belonging: calcCat('belonging'),
+      recognition: calcCat('recognition'),
+      growth: calcCat('growth')
+    };
+
+    var total = questions.reduce(function(s, q, i) {
+      return s + (answers[i] !== null ? q.opts[answers[i]].score : 0);
+    }, 0);
+    var maxScore = questions.length * 2;
+    var pct = Math.round((total / maxScore) * 100);
+
+    // Decision logic
+    var result = getResult(cats, pct);
+
+    document.getElementById('result-icon').textContent = result.icon;
+    document.getElementById('result-icon').style.background = result.iconBg;
+
+    var badge = document.getElementById('result-badge');
+    badge.textContent = result.badge;
+    badge.style.background = result.badgeBg;
+    badge.style.color = result.badgeColor;
+
+    document.getElementById('result-title').textContent = result.title;
+    document.getElementById('result-body').textContent = result.body;
+
+    var stepsHtml = '';
+    result.steps.forEach(function(s, i) {
+      stepsHtml += '<div class="step">';
+      stepsHtml += '<div class="step-num" style="background:' + result.stepBg + ';color:' + result.stepColor + '">' + (i+1) + '</div>';
+      stepsHtml += '<div class="step-text">' + s + '</div>';
+      stepsHtml += '</div>';
+    });
+    document.getElementById('steps-container').innerHTML = stepsHtml;
+
+    // Meters
+    var meters = [
+      { id: 'm-mgmt', vid: 'v-mgmt', val: cats.mgmt },
+      { id: 'm-safety', vid: 'v-safety', val: cats.safety },
+      { id: 'm-belong', vid: 'v-belong', val: cats.belonging },
+      { id: 'm-recog', vid: 'v-recog', val: cats.recognition },
+      { id: 'm-growth', vid: 'v-growth', val: cats.growth }
+    ];
+    meters.forEach(function(m) {
+      document.getElementById(m.id).style.width = m.val + '%';
+      document.getElementById(m.vid).textContent = m.val + '%';
+    });
+
+    document.getElementById('quiz-view').style.display = 'none';
+    document.getElementById('result-view').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function getResult(cats, pct) {
+    // Safety is weak — upskill/build runway first regardless of anything else
+    if (cats.safety >= 60) {
+      return {
+        icon: '📚', iconBg: '#eff6ff',
+        badge: 'Upskill first', badgeBg: '#eff6ff', badgeColor: '#1d4ed8',
+        stepBg: '#eff6ff', stepColor: '#1d4ed8',
+        title: "Don't quit yet — build your safety net and sharpen your edge.",
+        body: "Your financial runway is too thin to make any move safely right now — whether that's switching companies, starting up, or anything else. The good news: you have a clear task. Before you plan your exit, plan your foundation. Use this period to upskill, save aggressively, and build alternatives. Leaving from a position of strength always gets you a better outcome than leaving out of desperation.",
+        steps: [
+          "Build 6 months of savings as your non-negotiable exit fund — no moves until this is done.",
+          "Identify the 1–2 skills most valued in your target role or industry and start building them now — courses, certifications, side projects.",
+          "Start quietly networking. Opportunities come through people, not job boards. One coffee chat a week compounds fast."
+        ]
+      };
+    }
+
+    // Theory X management + high overall distress → switch companies
+    if (cats.mgmt >= 60 && cats.growth >= 55 && cats.belonging <= 70) {
+      return {
+        icon: '🔄', iconBg: '#f0fdf4',
+        badge: 'Switch companies', badgeBg: '#f0fdf4', badgeColor: '#166534',
+        stepBg: '#f0fdf4', stepColor: '#166534',
+        title: "It's not your career — it's this company. Time to move.",
+        body: "Your scores show that the problem is structural — a Theory X environment that doesn't trust, recognize, or grow its people. This isn't something that fixes itself with time or a promotion. Your skills and drive aren't the issue; the container is wrong. The good news: the same role in a different organization could feel completely different. Your target is a lateral or upward move to a company with a healthier culture — not a career change.",
+        steps: [
+          "Refresh your resume and LinkedIn now — don't wait for the perfect moment. Signal that you're open to opportunities.",
+          "Target companies specifically for culture fit, not just role fit. Look at Glassdoor reviews, talk to people inside, ask hard questions in interviews about how mistakes are handled.",
+          "Give yourself a 3-month deadline to have at least 2 active conversations with potential employers. A deadline makes it real."
+        ]
+      };
+    }
+
+    // High growth frustration + self-actualization unmet → startup / independent path
+    if (cats.growth >= 65 && cats.recognition >= 55) {
+      return {
+        icon: '🚀', iconBg: '#faf5ff',
+        badge: 'Consider starting up', badgeBg: '#faf5ff', badgeColor: '#6b21a8',
+        stepBg: '#faf5ff', stepColor: '#6b21a8',
+        title: "Your ceiling isn't the role — it's employment itself.",
+        body: "Your dominant signal is self-actualization frustration — you're not just unhappy with this company, you're consistently unrecognized and hitting a ceiling that no company is likely to remove. This pattern suggests you'd thrive with more autonomy, skin in the game, and direct accountability for outcomes. That points toward entrepreneurship, independent consulting, or a founder role — not just another job. The question isn't whether to eventually make this move, it's how to do it without blowing up your financial floor.",
+        steps: [
+          "Before you quit, validate your idea or consulting positioning on the side. One paying client or customer changes everything — it means you have a business, not just an idea.",
+          "Set a specific financial target before you make the leap — minimum 6 months runway, ideally 12. Build that buffer with intent.",
+          "Find your tribe early. Connect with other founders, independent consultants, or entrepreneurs. The isolation of going solo is real — community is infrastructure."
+        ]
+      };
+    }
+
+    // Low overall distress → stay and optimize
+    if (pct <= 35) {
+      return {
+        icon: '✅', iconBg: '#f0fdf4',
+        badge: 'Stay — for now', badgeBg: '#f0fdf4', badgeColor: '#166534',
+        stepBg: '#f0fdf4', stepColor: '#166534',
+        title: "Hold on — things are better than you might feel right now.",
+        body: "Your scores show a reasonably healthy situation. Management leans Theory Y, your safety is intact, and your core Maslow levels are mostly met. If you're feeling restless, that's worth paying attention to — but the answer is probably internal clarity, not an external move. Get specific about what you want your career to look like in 3 years before making any decisions. Restlessness without direction just leads to lateral moves that don't solve anything.",
+        steps: [
+          "Have an honest conversation with your manager about growth — what does the next level actually look like, and what would it take to get there? You may be surprised.",
+          "Spend 30 minutes writing down what your ideal workday looks like in 3 years. If your current path can get you there, stay and push. If it clearly can't, plan.",
+          "Start quietly building external options — not to use immediately, but to keep your market sense sharp and your options open."
+        ]
+      };
+    }
+
+    // Default: mixed / moderate distress → plan a structured exit
+    return {
+      icon: '🗓️', iconBg: '#fffbeb',
+      badge: 'Plan your exit', badgeBg: '#fffbeb', badgeColor: '#92400e',
+      stepBg: '#fffbeb', stepColor: '#92400e',
+      title: "The situation is real — but exit smart, not fast.",
+      body: "Multiple signals are pointing toward a change, but your situation doesn't yet have the urgency of a crisis — which is actually an advantage. You have time to plan properly. A structured exit in the next 3–6 months — with a clear destination, a financial cushion, and real alternatives — will get you a far better outcome than walking out on impulse. Use the discomfort as fuel, but don't let it rush you into a worse situation.",
+      steps: [
+        "Set a personal deadline — 'I will have made a move by [date].' Without a deadline, planning becomes endless procrastinating.",
+        "Get specific on what you're moving toward: a company type, a role, a business idea. Vague plans don't get executed. Write it down.",
+        "Shore up your safety net in parallel. Every month you stay while building your next move is a month of runway you're adding."
+      ]
+    };
+  }
+
+  function restart() {
+    current = 0;
+    answers = new Array(questions.length).fill(null);
+    document.getElementById('quiz-view').style.display = 'block';
+    document.getElementById('result-view').style.display = 'none';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  render();
+</script>
+</body>
+</html>
